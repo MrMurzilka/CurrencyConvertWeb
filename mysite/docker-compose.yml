@@ -5,25 +5,27 @@ services:
     build: .
     container_name: django
     command: sh -c "python manage.py migrate &&
-             python manage.py runserver 127.0.0.1:8000"
+             python manage.py runserver 0.0.0.0:8000"
     volumes:
-      - .:/usr/src/app
+      - .:/app
     ports:
       - "8000:8000"
     depends_on:
       - pgdb
+    env_file:
+      - .env
   
   pgdb:
     image: postgres:15
-    environment:
-      - POSTGRES_DB=postgres
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=123123
+    env_file:
+      .env
     container_name: pgdb
 
+    ports:
+      - "5432:5432"
     volumes:
       - pgdbdata:/var/lib/postgresql/data/
 
 volumes:
-  pgdbdata: null
+  pgdbdata:
              
